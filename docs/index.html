@@ -1,29 +1,365 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 	<head>
 		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 		<title>Alexander el Arrollador</title>
 		<style>
-html, body, #canvas {
+* {
+	box-sizing: border-box;
+	-webkit-tap-highlight-color: transparent;
+	-webkit-user-select: none;
+	user-select: none;
+	-webkit-touch-callout: none;
+}
+
+html, body {
 	margin: 0;
 	padding: 0;
 	border: 0;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+	overscroll-behavior: none;
+	background-color: #121218;
+	color: white;
+	font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	touch-action: manipulation;
 }
 
-body {
-	color: white;
-	background-color: black;
-	overflow: hidden;
-	touch-action: none;
+#app-shell {
+	width: 100%;
+	height: 100dvh;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+}
+
+#screen-bezel {
+	position: relative;
+	width: 100%;
+	flex: 1 1 auto;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	background: #000;
+}
+
+#gb-header {
+	display: none;
 }
 
 #canvas {
 	display: block;
+	width: 100%;
+	height: 100%;
+	touch-action: none;
 }
 
 #canvas:focus {
 	outline: none;
+}
+
+#gb-controls {
+	display: none;
+}
+
+/* Mobile / Touch Game Boy layout */
+@media (pointer: coarse), (max-width: 900px) {
+	body {
+		background: #c8c4b6;
+	}
+
+	#app-shell {
+		background: linear-gradient(180deg, #d5d1c4 0%, #b8b3a4 100%);
+		padding: env(safe-area-inset-top, 6px) 10px env(safe-area-inset-bottom, 10px) 10px;
+		gap: 8px;
+	}
+
+	#screen-bezel {
+		width: 100%;
+		flex: 0 0 auto;
+		aspect-ratio: 800 / 480;
+		max-height: 48dvh;
+		background: #2f313e;
+		border-radius: 14px 14px 30px 14px;
+		padding: 22px 14px 14px 14px;
+		box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65), 0 4px 10px rgba(0, 0, 0, 0.25);
+	}
+
+	#gb-header {
+		position: absolute;
+		top: 5px;
+		left: 16px;
+		right: 16px;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		font-size: 10px;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		color: #b7b9cb;
+		pointer-events: none;
+	}
+
+	.gb-led-wrap {
+		display: flex;
+		align-items: center;
+		gap: 5px;
+	}
+
+	.gb-led {
+		width: 7px;
+		height: 7px;
+		border-radius: 50%;
+		background: #ff3b5c;
+		box-shadow: 0 0 6px #ff3b5c;
+	}
+
+	#canvas {
+		border-radius: 4px;
+		background: #000;
+	}
+
+	#gb-controls {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		width: 100%;
+		max-width: 480px;
+		flex: 1 1 auto;
+		padding: 6px 4px 4px 4px;
+		touch-action: none;
+	}
+
+	.gb-brand {
+		text-align: center;
+		font-size: 13px;
+		font-weight: 900;
+		letter-spacing: 0.14em;
+		color: #2f2a66;
+		text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+	}
+
+	.gb-main-row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 8px;
+		margin: auto 0;
+	}
+
+	/* D-Pad */
+	.dpad {
+		position: relative;
+		width: 138px;
+		height: 138px;
+		flex: 0 0 auto;
+		touch-action: none;
+	}
+
+	.dpad-btn {
+		position: absolute;
+		background: #2b2b30;
+		border: 2px solid #16161a;
+		color: #9e9ea8;
+		font-size: 20px;
+		font-weight: 700;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		box-shadow: 0 4px 0 #141418;
+		cursor: pointer;
+		touch-action: none;
+	}
+
+	.dpad-btn.pressed {
+		transform: translateY(2px);
+		box-shadow: 0 2px 0 #141418;
+		background: #3d3d45;
+		color: #fff;
+	}
+
+	.dpad-center {
+		position: absolute;
+		left: 46px;
+		top: 46px;
+		width: 46px;
+		height: 46px;
+		background: #2b2b30;
+		z-index: 2;
+		pointer-events: none;
+	}
+
+	.dpad-center::after {
+		content: "";
+		position: absolute;
+		inset: 10px;
+		border-radius: 50%;
+		background: radial-gradient(circle, #202025 0%, #323238 100%);
+	}
+
+	.dpad-up {
+		left: 46px;
+		top: 0;
+		width: 46px;
+		height: 50px;
+		border-radius: 8px 8px 0 0;
+	}
+
+	.dpad-down {
+		left: 46px;
+		bottom: 0;
+		width: 46px;
+		height: 50px;
+		border-radius: 0 0 8px 8px;
+		opacity: 0.72;
+	}
+
+	.dpad-left {
+		left: 0;
+		top: 46px;
+		width: 50px;
+		height: 46px;
+		border-radius: 8px 0 0 8px;
+	}
+
+	.dpad-right {
+		right: 0;
+		top: 46px;
+		width: 50px;
+		height: 46px;
+		border-radius: 0 8px 8px 0;
+	}
+
+	/* A / B Action Buttons */
+	.ab-group {
+		display: flex;
+		align-items: flex-end;
+		gap: 14px;
+		transform: rotate(-16deg);
+		padding-right: 6px;
+		touch-action: none;
+	}
+
+	.ab-wrap {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 5px;
+	}
+
+	.ab-wrap.btn-a-wrap {
+		transform: translateY(-16px);
+	}
+
+	.ab-btn {
+		width: 62px;
+		height: 62px;
+		border-radius: 50%;
+		border: 3px solid #631135;
+		background: radial-gradient(circle at 32% 28%, #d93b7b 0%, #a51c55 70%, #821240 100%);
+		color: #fff;
+		font-size: 20px;
+		font-weight: 900;
+		box-shadow: 0 5px 0 #590f2f, 0 7px 12px rgba(0, 0, 0, 0.28);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		cursor: pointer;
+		touch-action: none;
+	}
+
+	.ab-btn.pressed {
+		transform: translateY(3px) scale(0.96);
+		box-shadow: 0 2px 0 #590f2f;
+		filter: brightness(1.08);
+	}
+
+	.ab-label {
+		font-size: 11px;
+		font-weight: 800;
+		color: #2f2a66;
+		letter-spacing: 0.06em;
+	}
+
+	/* Start / Pause row */
+	.gb-bottom-row {
+		display: flex;
+		justify-content: center;
+		gap: 18px;
+		padding-bottom: 4px;
+	}
+
+	.pill-wrap {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 3px;
+		transform: rotate(-18deg);
+	}
+
+	.pill-btn {
+		width: 56px;
+		height: 18px;
+		border-radius: 999px;
+		border: 2px solid #3c3c44;
+		background: #676772;
+		box-shadow: 0 3px 0 #35353d;
+		cursor: pointer;
+		touch-action: none;
+	}
+
+	.pill-btn.pressed {
+		transform: translateY(2px);
+		box-shadow: 0 1px 0 #35353d;
+		background: #80808c;
+	}
+
+	.pill-label {
+		font-size: 9px;
+		font-weight: 800;
+		color: #2f2a66;
+		letter-spacing: 0.08em;
+	}
+}
+
+/* Landscape mobile: overlay translucent controls on corners */
+@media (orientation: landscape) and (pointer: coarse) {
+	#app-shell {
+		padding: 0;
+		background: #000;
+	}
+
+	#screen-bezel {
+		max-height: 100dvh;
+		height: 100dvh;
+		width: 100%;
+		aspect-ratio: auto;
+		border-radius: 0;
+		padding: 0;
+	}
+
+	#gb-header, .gb-brand, .gb-bottom-row {
+		display: none;
+	}
+
+	#gb-controls {
+		position: fixed;
+		inset: 0;
+		max-width: none;
+		pointer-events: none;
+		padding: 12px 18px;
+		justify-content: flex-end;
+	}
+
+	.dpad, .ab-group {
+		pointer-events: auto;
+		opacity: 0.72;
+	}
 }
 
 #status, #status-splash, #status-progress {
@@ -44,6 +380,7 @@ body {
 	justify-content: center;
 	align-items: center;
 	visibility: hidden;
+	z-index: 50;
 }
 
 #status-splash {
@@ -95,9 +432,48 @@ body {
 
 	</head>
 	<body>
-		<canvas id="canvas">
-			Your browser does not support the canvas tag.
-		</canvas>
+		<div id="app-shell">
+			<div id="screen-bezel">
+				<div id="gb-header">
+					<div class="gb-led-wrap"><span class="gb-led"></span><span>BATTERY</span></div>
+					<span>ALEXANDER BOY · IBARRA</span>
+				</div>
+				<canvas id="canvas">
+					Your browser does not support the canvas tag.
+				</canvas>
+			</div>
+
+			<div id="gb-controls" aria-label="Controles estilo Game Boy">
+				<div class="gb-brand">GAME BOY · EL ARROLLADOR</div>
+				<div class="gb-main-row">
+					<div class="dpad">
+						<div class="dpad-center"></div>
+						<button type="button" class="dpad-btn dpad-up gb-btn" data-key="ArrowUp" data-code="ArrowUp" data-keycode="38" aria-label="Saltar">▲</button>
+						<button type="button" class="dpad-btn dpad-down gb-btn" data-key="ArrowDown" data-code="ArrowDown" data-keycode="40" aria-label="Abajo">▼</button>
+						<button type="button" class="dpad-btn dpad-left gb-btn" data-key="ArrowLeft" data-code="ArrowLeft" data-keycode="37" aria-label="Izquierda">◄</button>
+						<button type="button" class="dpad-btn dpad-right gb-btn" data-key="ArrowRight" data-code="ArrowRight" data-keycode="39" aria-label="Derecha">►</button>
+					</div>
+
+					<div class="ab-group">
+						<div class="ab-wrap">
+							<button type="button" class="ab-btn gb-btn" data-key=" " data-code="Space" data-keycode="32" aria-label="Lanzar Corazón">❤</button>
+							<span class="ab-label">B · CORAZÓN</span>
+						</div>
+						<div class="ab-wrap btn-a-wrap">
+							<button type="button" class="ab-btn gb-btn" data-key="ArrowUp" data-code="ArrowUp" data-keycode="38" aria-label="Saltar">A</button>
+							<span class="ab-label">A · SALTAR</span>
+						</div>
+					</div>
+				</div>
+
+				<div class="gb-bottom-row">
+					<div class="pill-wrap">
+						<button type="button" class="pill-btn gb-btn" data-key="Escape" data-code="Escape" data-keycode="27" aria-label="Pausa"></button>
+						<span class="pill-label">PAUSA</span>
+					</div>
+				</div>
+			</div>
+		</div>
 
 		<noscript>
 			Your browser does not support JavaScript.
@@ -111,11 +487,106 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":7342428,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":7362844,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
 (function () {
+	const canvas = document.getElementById('canvas');
+
+	// Prevent double-tap zoom, pinch zoom, and context menu on mobile
+	let lastTouchEnd = 0;
+	document.addEventListener('touchend', function (e) {
+		const now = Date.now();
+		if (now - lastTouchEnd <= 320) {
+			e.preventDefault();
+		}
+		lastTouchEnd = now;
+	}, { passive: false });
+
+	document.addEventListener('dblclick', function (e) {
+		e.preventDefault();
+	}, { passive: false });
+
+	document.addEventListener('gesturestart', function (e) {
+		e.preventDefault();
+	}, { passive: false });
+
+	document.addEventListener('gesturechange', function (e) {
+		e.preventDefault();
+	}, { passive: false });
+
+	// Virtual Game Boy multi-touch -> KeyboardEvent bridge
+	const activeKeys = new Map(); // keyCode -> Set(pointerId)
+
+	function sendKey(type, btn) {
+		const key = btn.dataset.key;
+		const code = btn.dataset.code;
+		const keyCode = parseInt(btn.dataset.keycode, 10);
+		const ev = new KeyboardEvent(type, {
+			key: key,
+			code: code,
+			keyCode: keyCode,
+			which: keyCode,
+			bubbles: true,
+			cancelable: true
+		});
+		canvas.dispatchEvent(ev);
+		window.dispatchEvent(ev);
+	}
+
+	function pressBtn(btn, pointerId) {
+		const code = btn.dataset.code;
+		if (!activeKeys.has(code)) {
+			activeKeys.set(code, new Set());
+		}
+		const set = activeKeys.get(code);
+		const wasEmpty = set.size === 0;
+		set.add(pointerId);
+		btn.classList.add('pressed');
+		if (wasEmpty) {
+			if (canvas) {
+				canvas.focus({ preventScroll: true });
+			}
+			sendKey('keydown', btn);
+			if (navigator.vibrate) {
+				navigator.vibrate(10);
+			}
+		}
+	}
+
+	function releaseBtn(btn, pointerId) {
+		const code = btn.dataset.code;
+		btn.classList.remove('pressed');
+		const set = activeKeys.get(code);
+		if (!set) return;
+		set.delete(pointerId);
+		if (set.size === 0) {
+			sendKey('keyup', btn);
+		}
+	}
+
+	document.querySelectorAll('.gb-btn').forEach(function (btn) {
+		btn.addEventListener('pointerdown', function (e) {
+			e.preventDefault();
+			btn.setPointerCapture(e.pointerId);
+			pressBtn(btn, e.pointerId);
+		}, { passive: false });
+
+		btn.addEventListener('pointerup', function (e) {
+			e.preventDefault();
+			releaseBtn(btn, e.pointerId);
+		}, { passive: false });
+
+		btn.addEventListener('pointercancel', function (e) {
+			releaseBtn(btn, e.pointerId);
+		});
+
+		btn.addEventListener('contextmenu', function (e) {
+			e.preventDefault();
+		});
+	});
+
 	const statusOverlay = document.getElementById('status');
 	const statusProgress = document.getElementById('status-progress');
 	const statusNotice = document.getElementById('status-notice');
@@ -167,36 +638,8 @@ const engine = new Engine(GODOT_CONFIG);
 	});
 
 	if (missing.length !== 0) {
-		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
-			let serviceWorkerRegistrationPromise;
-			try {
-				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
-			} catch (err) {
-				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
-			}
-			// There's a chance that installing the service worker would fix the issue
-			Promise.race([
-				serviceWorkerRegistrationPromise.then((registration) => {
-					if (registration != null) {
-						return Promise.reject(new Error('Service worker already exists.'));
-					}
-					return registration;
-				}).then(() => engine.installServiceWorker()),
-				// For some reason, `getRegistration()` can stall
-				new Promise((resolve) => {
-					setTimeout(() => resolve(), 2000);
-				}),
-			]).then(() => {
-				// Reload if there was no error.
-				window.location.reload();
-			}).catch((err) => {
-				console.error('Error while registering service worker:', err);
-			});
-		} else {
-			// Display the message as usual
-			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
-			displayFailureNotice(missingMsg + missing.join('\n'));
-		}
+		const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
+		displayFailureNotice(missingMsg + missing.join('\n'));
 	} else {
 		setStatusMode('progress');
 		engine.startGame({
