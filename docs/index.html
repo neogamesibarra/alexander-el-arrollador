@@ -90,7 +90,7 @@ html, body {
 }
 
 /* Mobile / Touch Portrait Game Boy Layout */
-@media (pointer: coarse), (max-width: 900px) {
+@media (orientation: portrait) and (pointer: coarse), (max-width: 900px) and (orientation: portrait) {
 	html, body {
 		background: #000000;
 	}
@@ -103,7 +103,7 @@ html, body {
 		flex-direction: column;
 		justify-content: space-between;
 		align-items: center;
-		padding: 10px 12px max(18px, env(safe-area-inset-bottom)) 12px;
+		padding: 2.5vw 3vw max(3vh, env(safe-area-inset-bottom)) 3vw;
 		box-sizing: border-box;
 		touch-action: none;
 		user-select: none;
@@ -112,14 +112,14 @@ html, body {
 	}
 
 	#screen-bezel {
-		width: 96%;
-		max-width: 500px;
+		width: 94vw;
+		max-width: none;
 		height: auto;
 		flex-shrink: 0;
 		background: #1a1c24;
 		border: 1px solid #303342;
-		border-radius: 14px 14px 28px 14px;
-		padding: 24px 8px 8px 8px;
+		border-radius: 3.5vw 3.5vw 7vw 3.5vw;
+		padding: 5.5vw 2vw 2vw 2vw;
 		box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.8), 0 4px 14px rgba(0, 0, 0, 0.6);
 	}
 
@@ -134,13 +134,13 @@ html, body {
 
 	#gb-header {
 		position: absolute;
-		top: 6px;
-		left: 14px;
-		right: 14px;
+		top: 1.5vw;
+		left: 3.5vw;
+		right: 3.5vw;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		font-size: 10px;
+		font-size: 2.6vw;
 		font-weight: 800;
 		letter-spacing: 0.08em;
 		color: #b7b9cb;
@@ -150,12 +150,12 @@ html, body {
 	.gb-led-wrap {
 		display: flex;
 		align-items: center;
-		gap: 5px;
+		gap: 1.2vw;
 	}
 
 	.gb-led {
-		width: 8px;
-		height: 8px;
+		width: 2vw;
+		height: 2vw;
 		border-radius: 50%;
 		background: #ff3b5c;
 		box-shadow: 0 0 6px #ff3b5c;
@@ -175,39 +175,39 @@ html, body {
 		flex-direction: column;
 		justify-content: space-between;
 		align-items: center;
-		width: 100%;
-		max-width: 500px;
-		flex: 1 1 auto;
+		width: 94vw;
+		max-width: none;
+		flex: 1;
 		min-height: 0;
 		touch-action: none;
 	}
 
 	.gb-brand {
 		text-align: center;
-		margin: 8px 0 0 0;
+		margin: 2.5vw 0 0 0;
 		flex-shrink: 0;
-		font-size: clamp(13px, 3.6vw, 16px);
+		font-size: 3.6vw;
 		font-weight: 900;
 		letter-spacing: 0.14em;
 		color: #e2e4f0;
 	}
 
 	.gb-main-row {
-		width: 96%;
-		max-width: 500px;
+		width: 100%;
+		max-width: none;
 		flex: 1;
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
-		padding: 0 6px;
+		padding: 0 1vw;
 		min-height: 0;
 	}
 
 	/* Ergonomic D-Pad */
 	.dpad {
 		position: relative;
-		width: clamp(130px, 36vw, 165px);
-		height: clamp(130px, 36vw, 165px);
+		width: 38vw;
+		height: 38vw;
 		flex: 0 0 auto;
 		touch-action: none;
 	}
@@ -217,7 +217,7 @@ html, body {
 		background: #282a34;
 		border: 2px solid #454859;
 		color: #d6d8e6;
-		font-size: clamp(18px, 5vw, 24px);
+		font-size: 5.5vw;
 		font-weight: 800;
 		display: flex;
 		align-items: center;
@@ -258,7 +258,7 @@ html, body {
 		top: 0;
 		width: 33.34%;
 		height: 36%;
-		border-radius: 10px 10px 0 0;
+		border-radius: 2.2vw 2.2vw 0 0;
 	}
 
 	.dpad-down {
@@ -266,7 +266,7 @@ html, body {
 		bottom: 0;
 		width: 33.34%;
 		height: 36%;
-		border-radius: 0 0 10px 10px;
+		border-radius: 0 0 2.2vw 2.2vw;
 		opacity: 0.85;
 	}
 
@@ -275,7 +275,7 @@ html, body {
 		top: 33.33%;
 		width: 36%;
 		height: 33.34%;
-		border-radius: 10px 0 0 10px;
+		border-radius: 2.2vw 0 0 2.2vw;
 	}
 
 	.dpad-right {
@@ -283,16 +283,16 @@ html, body {
 		top: 33.33%;
 		width: 36%;
 		height: 33.34%;
-		border-radius: 0 10px 10px 0;
+		border-radius: 0 2.2vw 2.2vw 0;
 	}
 
 	/* Large A / B Action Buttons */
 	.ab-group {
 		display: flex;
 		align-items: flex-end;
-		gap: clamp(14px, 4vw, 22px);
+		gap: 4.5vw;
 		transform: rotate(-16deg);
-		padding-right: 6px;
+		padding-right: 1vw;
 		flex: 0 0 auto;
 		touch-action: none;
 	}
@@ -301,21 +301,21 @@ html, body {
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: 6px;
+		gap: 1.5vw;
 	}
 
 	.ab-wrap.btn-a-wrap {
-		transform: translateY(-18px);
+		transform: translateY(-4.5vw);
 	}
 
 	.ab-btn {
-		width: clamp(60px, 17vw, 76px);
-		height: clamp(60px, 17vw, 76px);
+		width: 18vw;
+		height: 18vw;
 		border-radius: 50%;
 		border: 3px solid #781742;
 		background: radial-gradient(circle at 32% 28%, #eb4b8d 0%, #b01e5b 70%, #80113f 100%);
 		color: #ffffff;
-		font-size: clamp(20px, 5.5vw, 25px);
+		font-size: 6vw;
 		font-weight: 900;
 		box-shadow: 0 5px 0 #570c2b, 0 8px 16px rgba(0, 0, 0, 0.6);
 		display: flex;
@@ -332,7 +332,7 @@ html, body {
 	}
 
 	.ab-label {
-		font-size: clamp(10px, 2.8vw, 12px);
+		font-size: 2.8vw;
 		font-weight: 900;
 		color: #e2e4f0;
 		letter-spacing: 0.04em;
@@ -343,7 +343,7 @@ html, body {
 	.gb-bottom-row {
 		display: flex;
 		justify-content: center;
-		margin-bottom: 10px;
+		margin-bottom: 2.5vh;
 		flex-shrink: 0;
 	}
 
@@ -351,13 +351,13 @@ html, body {
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: 5px;
+		gap: 1.2vw;
 		transform: rotate(-16deg);
 	}
 
 	.pill-btn {
-		width: 72px;
-		height: 24px;
+		width: 18vw;
+		height: 6vw;
 		border-radius: 999px;
 		border: 2px solid #75798c;
 		background: #4b4e5c;
@@ -373,7 +373,7 @@ html, body {
 	}
 
 	.pill-label {
-		font-size: 10px;
+		font-size: 2.6vw;
 		font-weight: 900;
 		color: #e2e4f0;
 		letter-spacing: 0.08em;
@@ -411,6 +411,8 @@ html, body {
 	}
 
 	#gb-controls {
+		display: flex;
+		flex-direction: column;
 		position: fixed;
 		inset: 0;
 		max-width: none;
@@ -419,10 +421,68 @@ html, body {
 		justify-content: flex-end;
 	}
 
-	.dpad, .ab-group {
-		pointer-events: auto;
-		opacity: 0.8;
+	.gb-main-row {
+		width: 100%;
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-end;
 	}
+
+	.dpad {
+		position: relative;
+		width: 128px;
+		height: 128px;
+		pointer-events: auto;
+		opacity: 0.78;
+		touch-action: none;
+	}
+
+	.dpad-btn {
+		position: absolute;
+		background: #282a34;
+		border: 2px solid #454859;
+		color: #d6d8e6;
+		font-size: 18px;
+		font-weight: 800;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		touch-action: none;
+	}
+
+	.dpad-center { position: absolute; left: 33.33%; top: 33.33%; width: 33.34%; height: 33.34%; background: #282a34; pointer-events: none; }
+	.dpad-up { left: 33.33%; top: 0; width: 33.34%; height: 36%; border-radius: 8px 8px 0 0; }
+	.dpad-down { left: 33.33%; bottom: 0; width: 33.34%; height: 36%; border-radius: 0 0 8px 8px; }
+	.dpad-left { left: 0; top: 33.33%; width: 36%; height: 33.34%; border-radius: 8px 0 0 8px; }
+	.dpad-right { right: 0; top: 33.33%; width: 36%; height: 33.34%; border-radius: 0 8px 8px 0; }
+
+	.ab-group {
+		display: flex;
+		align-items: flex-end;
+		gap: 14px;
+		transform: rotate(-14deg);
+		pointer-events: auto;
+		opacity: 0.78;
+		touch-action: none;
+	}
+
+	.ab-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+	.ab-wrap.btn-a-wrap { transform: translateY(-14px); }
+	.ab-btn {
+		width: 58px;
+		height: 58px;
+		border-radius: 50%;
+		border: 3px solid #781742;
+		background: radial-gradient(circle at 32% 28%, #eb4b8d 0%, #b01e5b 70%, #80113f 100%);
+		color: #fff;
+		font-size: 20px;
+		font-weight: 900;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		touch-action: none;
+	}
+	.ab-label { font-size: 10px; font-weight: 900; color: #e2e4f0; }
 }
 
 #status, #status-splash, #status-progress {
