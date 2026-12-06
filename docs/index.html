@@ -21,7 +21,7 @@ html, body {
 	height: 100%;
 	overflow: hidden;
 	overscroll-behavior: none;
-	background-color: #121218;
+	background-color: #000000;
 	color: white;
 	font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 	touch-action: manipulation;
@@ -34,6 +34,7 @@ html, body {
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
+	background: #000000;
 }
 
 #screen-bezel {
@@ -44,7 +45,19 @@ html, body {
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
-	background: #000;
+	background: #000000;
+	min-width: 0;
+	min-height: 0;
+}
+
+#canvas-wrap {
+	width: 100%;
+	height: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 0;
+	min-height: 0;
 }
 
 #gb-header {
@@ -55,6 +68,8 @@ html, body {
 	display: block;
 	width: 100% !important;
 	height: 100% !important;
+	min-width: 0;
+	min-height: 0;
 	object-fit: contain;
 	touch-action: none;
 }
@@ -69,8 +84,8 @@ html, body {
 
 /* Mobile / Touch Portrait Game Boy Layout */
 @media (pointer: coarse), (max-width: 900px) {
-	body {
-		background: #c8c3b5;
+	html, body {
+		background: #000000;
 	}
 
 	#app-shell {
@@ -80,32 +95,41 @@ html, body {
 		touch-action: none;
 		user-select: none;
 		-webkit-user-select: none;
-		background: linear-gradient(180deg, #d8d3c6 0%, #b5b0a1 100%);
+		background: #000000;
 		display: flex;
 		flex-direction: column;
 		justify-content: space-between;
 		align-items: center;
-		padding: 12px 12px max(16px, env(safe-area-inset-bottom)) 12px;
+		padding: max(12px, env(safe-area-inset-top)) 12px max(16px, env(safe-area-inset-bottom)) 12px;
 	}
 
 	#screen-bezel {
-		width: 94%;
+		width: 96%;
 		max-width: 480px;
 		height: auto;
-		max-height: 46dvh;
-		aspect-ratio: 800 / 480;
 		flex: 0 0 auto;
-		background: #2c2e3b;
+		background: #1a1c24;
+		border: 1px solid #303342;
 		border-radius: 14px 14px 28px 14px;
-		padding: 22px 12px 10px 12px;
-		box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7), 0 4px 12px rgba(0, 0, 0, 0.25);
+		padding: 24px 10px 10px 10px;
+		box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.8), 0 4px 14px rgba(0, 0, 0, 0.6);
+	}
+
+	#canvas-wrap {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 800 / 480;
+		max-height: 40dvh;
+		border-radius: 4px;
+		overflow: hidden;
+		background: #000000;
 	}
 
 	#gb-header {
 		position: absolute;
-		top: 5px;
+		top: 6px;
 		left: 14px;
-		right: 16px;
+		right: 14px;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
@@ -135,8 +159,7 @@ html, body {
 		height: 100% !important;
 		object-fit: contain;
 		image-rendering: pixelated;
-		border-radius: 4px;
-		background: #000;
+		background: #000000;
 	}
 
 	#gb-controls {
@@ -153,52 +176,52 @@ html, body {
 
 	.gb-brand {
 		text-align: center;
-		margin-top: 8px;
-		font-size: clamp(12px, 3.5vw, 16px);
+		margin-top: 10px;
+		font-size: clamp(13px, 3.6vw, 16px);
 		font-weight: 900;
 		letter-spacing: 0.14em;
-		color: #2f2a66;
-		text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+		color: #e2e4f0;
 	}
 
 	.gb-main-row {
-		width: 94%;
-		flex: 1;
+		width: 96%;
+		flex: 1 1 auto;
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
 		padding: 0 8px;
+		min-height: 0;
 	}
 
 	/* Ergonomic D-Pad */
 	.dpad {
 		position: relative;
-		width: clamp(120px, 34vw, 155px);
-		height: clamp(120px, 34vw, 155px);
+		width: clamp(136px, 37vw, 164px);
+		height: clamp(136px, 37vw, 164px);
 		flex: 0 0 auto;
 		touch-action: none;
 	}
 
 	.dpad-btn {
 		position: absolute;
-		background: #2b2b30;
-		border: 2px solid #151519;
-		color: #b5b5c0;
+		background: #282a34;
+		border: 2px solid #454859;
+		color: #d6d8e6;
 		font-size: clamp(18px, 5vw, 24px);
 		font-weight: 800;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		box-shadow: 0 4px 0 #141418;
+		box-shadow: 0 4px 0 #121318;
 		cursor: pointer;
 		touch-action: none;
 	}
 
 	.dpad-btn.pressed {
 		transform: translateY(3px);
-		box-shadow: 0 1px 0 #141418;
-		background: #41414a;
-		color: #fff;
+		box-shadow: 0 1px 0 #121318;
+		background: #3d4050;
+		color: #ffffff;
 	}
 
 	.dpad-center {
@@ -207,7 +230,7 @@ html, body {
 		top: 33.33%;
 		width: 33.34%;
 		height: 33.34%;
-		background: #2b2b30;
+		background: #282a34;
 		z-index: 2;
 		pointer-events: none;
 	}
@@ -217,7 +240,7 @@ html, body {
 		position: absolute;
 		inset: 22%;
 		border-radius: 50%;
-		background: radial-gradient(circle, #1e1e23 0%, #34343b 100%);
+		background: radial-gradient(circle, #181920 0%, #313440 100%);
 	}
 
 	.dpad-up {
@@ -234,7 +257,7 @@ html, body {
 		width: 33.34%;
 		height: 36%;
 		border-radius: 0 0 10px 10px;
-		opacity: 0.8;
+		opacity: 0.85;
 	}
 
 	.dpad-left {
@@ -257,9 +280,10 @@ html, body {
 	.ab-group {
 		display: flex;
 		align-items: flex-end;
-		gap: 18px;
-		transform: rotate(-14deg);
-		padding-right: 4px;
+		gap: clamp(14px, 4vw, 20px);
+		transform: rotate(-16deg);
+		padding-right: 6px;
+		flex: 0 0 auto;
 		touch-action: none;
 	}
 
@@ -275,15 +299,15 @@ html, body {
 	}
 
 	.ab-btn {
-		width: clamp(56px, 16vw, 72px);
-		height: clamp(56px, 16vw, 72px);
+		width: clamp(60px, 16.5vw, 74px);
+		height: clamp(60px, 16.5vw, 74px);
 		border-radius: 50%;
-		border: 3px solid #631135;
-		background: radial-gradient(circle at 32% 28%, #e04182 0%, #a81c56 70%, #80113f 100%);
-		color: #fff;
+		border: 3px solid #781742;
+		background: radial-gradient(circle at 32% 28%, #eb4b8d 0%, #b01e5b 70%, #80113f 100%);
+		color: #ffffff;
 		font-size: clamp(20px, 5.5vw, 24px);
 		font-weight: 900;
-		box-shadow: 0 5px 0 #590f2f, 0 7px 12px rgba(0, 0, 0, 0.3);
+		box-shadow: 0 5px 0 #570c2b, 0 8px 16px rgba(0, 0, 0, 0.6);
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -293,14 +317,14 @@ html, body {
 
 	.ab-btn.pressed {
 		transform: translateY(3px) scale(0.96);
-		box-shadow: 0 2px 0 #590f2f;
-		filter: brightness(1.1);
+		box-shadow: 0 2px 0 #570c2b;
+		filter: brightness(1.12);
 	}
 
 	.ab-label {
 		font-size: clamp(10px, 2.8vw, 12px);
 		font-weight: 900;
-		color: #2f2a66;
+		color: #e2e4f0;
 		letter-spacing: 0.04em;
 		white-space: nowrap;
 	}
@@ -309,38 +333,39 @@ html, body {
 	.gb-bottom-row {
 		display: flex;
 		justify-content: center;
-		margin-bottom: 12px;
+		margin-bottom: 14px;
+		flex: 0 0 auto;
 	}
 
 	.pill-wrap {
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: 4px;
-		transform: rotate(-14deg);
+		gap: 5px;
+		transform: rotate(-16deg);
 	}
 
 	.pill-btn {
-		width: 68px;
+		width: 72px;
 		height: 22px;
 		border-radius: 999px;
-		border: 2px solid #3c3c44;
-		background: #676772;
-		box-shadow: 0 4px 0 #35353d;
+		border: 2px solid #75798c;
+		background: #4b4e5c;
+		box-shadow: 0 4px 0 #262830;
 		cursor: pointer;
 		touch-action: none;
 	}
 
 	.pill-btn.pressed {
 		transform: translateY(2px);
-		box-shadow: 0 2px 0 #35353d;
-		background: #80808c;
+		box-shadow: 0 2px 0 #262830;
+		background: #676b7e;
 	}
 
 	.pill-label {
 		font-size: 10px;
 		font-weight: 900;
-		color: #2f2a66;
+		color: #e2e4f0;
 		letter-spacing: 0.08em;
 	}
 }
@@ -349,17 +374,22 @@ html, body {
 @media (orientation: landscape) and (pointer: coarse) {
 	#app-shell {
 		padding: 0;
-		background: #000;
+		background: #000000;
 	}
 
 	#screen-bezel {
 		max-width: none;
-		max-height: 100dvh;
 		height: 100dvh;
 		width: 100%;
-		aspect-ratio: auto;
+		border: none;
 		border-radius: 0;
 		padding: 0;
+	}
+
+	#canvas-wrap {
+		max-height: 100dvh;
+		height: 100dvh;
+		aspect-ratio: auto;
 	}
 
 	#canvas {
@@ -381,7 +411,7 @@ html, body {
 
 	.dpad, .ab-group {
 		pointer-events: auto;
-		opacity: 0.78;
+		opacity: 0.8;
 	}
 }
 
@@ -397,7 +427,7 @@ html, body {
 }
 
 #status {
-	background-color: #242424;
+	background-color: #14141a;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
@@ -461,9 +491,11 @@ html, body {
 					<div class="gb-led-wrap"><span class="gb-led"></span><span>BATTERY</span></div>
 					<span>ALEXANDER BOY · IBARRA</span>
 				</div>
-				<canvas id="canvas">
-					Your browser does not support the canvas tag.
-				</canvas>
+				<div id="canvas-wrap">
+					<canvas id="canvas">
+						Your browser does not support the canvas tag.
+					</canvas>
+				</div>
 			</div>
 
 			<div id="gb-controls" aria-label="Controles estilo Game Boy">
