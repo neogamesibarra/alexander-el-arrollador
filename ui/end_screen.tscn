@@ -1,0 +1,138 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/end_screen.gd" id="1_end"]
+[ext_resource type="Texture2D" path="res://Alexander.jpg" id="2_alex"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_end"]
+bg_color = Color(0.08, 0.08, 0.14, 0.92)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.98, 0.72, 0.25, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 24.0
+content_margin_top = 18.0
+content_margin_right = 24.0
+content_margin_bottom = 18.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bubble"]
+bg_color = Color(1, 0.97, 0.98, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.9, 0.25, 0.55, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+
+[node name="EndScreen" type="CanvasLayer"]
+process_mode = 3
+layer = 20
+script = ExtResource("1_end")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.55)
+
+[node name="Center" type="CenterContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Root/Center"]
+custom_minimum_size = Vector2(490, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_end")
+
+[node name="VBox" type="VBoxContainer" parent="Root/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="Root/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "¡FIN DEL JUEGO!"
+horizontal_alignment = 1
+
+[node name="SpeechBubble" type="PanelContainer" parent="Root/Center/Panel/VBox"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_bubble")
+
+[node name="BubbleLabel" type="Label" parent="Root/Center/Panel/VBox/SpeechBubble"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.08, 0.32, 1)
+theme_override_font_sizes/font_size = 15
+text = "\"¡AHORA NOS TIENES QUE LLEVAR A LA PLAYA!\""
+horizontal_alignment = 1
+
+[node name="Portrait" type="TextureRect" parent="Root/Center/Panel/VBox"]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("2_alex")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="TimeRecordLabel" type="Label" parent="Root/Center/Panel/VBox"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0.15, 0.08, 0.02, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 22
+text = "Tiempo final: 00:00.00"
+horizontal_alignment = 1
+
+[node name="DetailLabel" type="Label" parent="Root/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Resumen"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="Root/Center/Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="RetryButton" type="Button" parent="Root/Center/Panel/VBox/Buttons"]
+custom_minimum_size = Vector2(150, 38)
+layout_mode = 2
+text = "Reintentar"
+
+[node name="MenuButton" type="Button" parent="Root/Center/Panel/VBox/Buttons"]
+custom_minimum_size = Vector2(150, 38)
+layout_mode = 2
+text = "Menú Principal"
+
+[connection signal="pressed" from="Root/Center/Panel/VBox/Buttons/RetryButton" to="." method="_on_retry_button_pressed"]
+[connection signal="pressed" from="Root/Center/Panel/VBox/Buttons/MenuButton" to="." method="_on_menu_button_pressed"]
