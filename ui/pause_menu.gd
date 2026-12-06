@@ -11,13 +11,20 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey:
 		var key_event := event as InputEventKey
-		if key_event.pressed and not key_event.echo and (key_event.keycode == KEY_ESCAPE or key_event.keycode == KEY_P):
-			# Don't override end screen pause if already shown.
-			var end_root := get_parent().get_node_or_null("EndScreen/Root") as Control
-			if end_root != null and end_root.visible:
+		if key_event.pressed and not key_event.echo:
+			if key_event.keycode == KEY_M:
+				var stage := get_parent()
+				if stage != null and stage.has_method(&"toggle_music"):
+					stage.call(&"toggle_music")
+				get_viewport().set_input_as_handled()
 				return
-			_toggle_pause()
-			get_viewport().set_input_as_handled()
+			if key_event.keycode == KEY_ESCAPE or key_event.keycode == KEY_P:
+				# Don't override end screen pause if already shown.
+				var end_root := get_parent().get_node_or_null("EndScreen/Root") as Control
+				if end_root != null and end_root.visible:
+					return
+				_toggle_pause()
+				get_viewport().set_input_as_handled()
 
 
 func _toggle_pause() -> void:

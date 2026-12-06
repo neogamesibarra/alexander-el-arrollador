@@ -339,10 +339,12 @@ html, body {
 		white-space: nowrap;
 	}
 
-	/* Start / Pause Pill */
+	/* Select (Music) / Start (Pause) Pills */
 	.gb-bottom-row {
 		display: flex;
 		justify-content: center;
+		align-items: center;
+		gap: 7vw;
 		margin-bottom: 2.5vh;
 		flex-shrink: 0;
 	}
@@ -372,11 +374,21 @@ html, body {
 		background: #676b7e;
 	}
 
+	.pill-btn.muted {
+		background: #23252e;
+		border-color: #464957;
+		opacity: 0.65;
+	}
+
 	.pill-label {
 		font-size: 2.6vw;
 		font-weight: 900;
 		color: #e2e4f0;
 		letter-spacing: 0.08em;
+	}
+
+	.pill-label.muted {
+		color: #ff6b8b;
 	}
 }
 
@@ -591,6 +603,10 @@ html, body {
 
 				<div class="gb-bottom-row">
 					<div class="pill-wrap">
+						<button type="button" id="btn-music" class="pill-btn gb-btn" data-key="m" data-code="KeyM" data-keycode="77" aria-label="Mutear Música"></button>
+						<span id="music-label" class="pill-label">MÚSICA</span>
+					</div>
+					<div class="pill-wrap">
 						<button type="button" class="pill-btn gb-btn" data-key="Escape" data-code="Escape" data-keycode="27" aria-label="Pausa"></button>
 						<span class="pill-label">PAUSA</span>
 					</div>
@@ -673,6 +689,14 @@ const engine = new Engine(GODOT_CONFIG);
 				canvas.focus({ preventScroll: true });
 			}
 			sendKey('keydown', btn);
+			if (btn.id === 'btn-music') {
+				const isMuted = btn.classList.toggle('muted');
+				const musicLabel = document.getElementById('music-label');
+				if (musicLabel) {
+					musicLabel.textContent = isMuted ? 'MUTE' : 'MÚSICA';
+					musicLabel.classList.toggle('muted', isMuted);
+				}
+			}
 			if (navigator.vibrate) {
 				navigator.vibrate(10);
 			}

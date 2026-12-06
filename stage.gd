@@ -14,6 +14,7 @@ var game_finished: bool = false
 @onready var player := $Player as Player
 @onready var hud := $HUD as CanvasLayer
 @onready var end_screen := $EndScreen as CanvasLayer
+@onready var music_player := $AudioStreamPlayer as AudioStreamPlayer
 
 
 func _ready() -> void:
@@ -62,6 +63,11 @@ func _on_food_collected(_food_type: String, _health_value: int) -> void:
 	if foods_collected >= total_foods:
 		game_finished = true
 		end_screen.show_victory(foods_collected, total_foods, player.health, player.get_stage_name(), elapsed_time)
+
+
+func toggle_music() -> void:
+	if music_player != null:
+		music_player.stream_paused = not music_player.stream_paused
 
 
 func _on_player_died() -> void:
